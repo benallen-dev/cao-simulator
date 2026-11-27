@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 150">
+  <defs>
+    <pattern id="fine" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".7" fill="#666"/></pattern>
+  </defs>
+  <rect width="200" height="150" fill="url(#fine)" opacity=".5"/>
+  <circle cx="150" cy="40" r="18" fill="#aaa"/><rect x="0" y="96" width="200" height="54" fill="#999"/><circle cx="70" cy="76" r="26" fill="#555"/><circle cx="128" cy="80" r="22" fill="#777"/><rect x="88" y="90" width="24" height="6" rx="3" fill="#444"/><path d="M0 120 H200" stroke="#555" stroke-width="2"/>
+  <rect width="200" height="150" fill="url(#fine)" opacity=".35"/>
+</svg>

@@ -283,11 +283,12 @@ function finalOffer(pct, d) {
 }
 
 function newspaper(lost, score) {
+  const lostPct = 100 - s.staff;
   let head;
   if (!s.strike && s.anger < 40) head = "Surprisingly Civil CAO Talks End Without Drama";
   else if (!s.strike) head = "Union Grumbles As Stingy CAO Squeaks Through";
-  else if (lost <= 19) head = "Strike Ends As Boss Finally Coughs Up";
-  else if (lost < 60) head = `Strike Ends; ${lost} Workers Hop On Bus Out of Town`;
+  else if (lostPct <= 5) head = "Strike Ends As Boss Finally Coughs Up";
+  else if (lostPct < 40) head = `Strike Ends; ${lost} Workers Hop On Bus Out of Town`;
   else head = `MASS EXODUS: ${lost} Staff Quit, Boss Spotted Answering Phones Himself`;
 
   const unionQuotes = s.anger < 30
@@ -350,10 +351,21 @@ function newspaper(lost, score) {
   const regulars = shuffle(employees.slice(0, 5));
   const picks = specials.length ? [specials[0], regulars[0]] : regulars.slice(0, 2);
 
+  let photo, caption, img;
+  if (!s.strike && s.anger < 40) [img, photo, caption] = ["civil", "🤝🎩👷☕", "Boss and union shake hands. Coffee machine still broken."];
+  else if (!s.strike) [img, photo, caption] = ["grumble", "🎩😏 💼 😒👷", "Negotiators leave the building with very different facial expressions."];
+  else if (lostPct <= 5) [img, photo, caption] = ["settled", "🎩💸 ✊👷👷✊", "Boss reluctantly reaches for his wallet as picketers cheer."];
+  else if (lostPct < 40) [img, photo, caption] = ["bus", "🏢 🚌💨 👋👋", "Former employees wave goodbye from the 8:15 bus."];
+  else [img, photo, caption] = ["exodus", "🎩📞📞📞😰", "The CEO, pictured answering the customer service line."];
+
   return `
     <div class="newspaper">
       <div class="masthead">📰 THE DAILY BOARDROOM <small>Price: one fair wage</small></div>
       <h3>${head}</h3>
+      <figure class="photo">
+        <img src="images/${img}.svg" alt="" onerror="this.replaceWith(Object.assign(document.createElement('div'), { className: 'emoji', textContent: '${photo}' }))" />
+        <figcaption>${caption}</figcaption>
+      </figure>
       <p class="byline">Final tally: ${score} points of corporate cunning</p>
       <p><b>Union spokesperson:</b> "${pick(unionQuotes)}"</p>
       ${picks.map(([who, q]) => `<p><b>${who}:</b> "${q}"</p>`).join("")}
@@ -428,6 +440,27 @@ function end(reason) {
   }, 1500);
 }
 
+function debugNewspapers() {
+  const scenarios = [
+    { name: "civil", strike: false, anger: 20, staff: 100 },
+    { name: "grumble", strike: false, anger: 60, staff: 97, rtos: 1, stalls: 2 },
+    { name: "settled", strike: true, anger: 100, staff: 95, legal: 25, sued: true },
+    { name: "bus", strike: true, anger: 100, staff: 75, scabs: 2, bamboozles: 1 },
+    { name: "exodus", strike: true, anger: 100, staff: 40, insults: 3, scabs: 1 },
+  ];
+  reset();
+  const base = { ...s };
+  document.body.innerHTML = `<h1 style="text-align:center">🐞 Newspaper debug</h1><div id="debugGrid"></div>`;
+  const grid = $("debugGrid");
+  for (const sc of scenarios) {
+    s = { ...base, ...sc };
+    const lost = HEADCOUNT - Math.round((HEADCOUNT * s.staff) / 100);
+    const cell = document.createElement("div");
+    cell.innerHTML = `<h3>${sc.name} (lost ${lost})</h3>${newspaper(lost, 123)}`;
+    grid.appendChild(cell);
+  }
+}
+
 function render() {
   const d = demand();
   const total = s.queue.length;
@@ -464,3 +497,4 @@ $("toReport").addEventListener("click", () => {
   $("endCard").classList.remove("hidden");
 });
 reset();
+if (new URLSearchParams(location.search).has("debug")) debugNewspapers();

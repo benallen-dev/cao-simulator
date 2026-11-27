@@ -115,7 +115,6 @@ button:disabled { opacity: .35; cursor: not-allowed; transform: none; }
   background: repeating-linear-gradient(45deg, #f3eedd, #f3eedd 6px, #ebe4cc 6px, #ebe4cc 12px);
 }
 .photo figcaption { font-size: .75rem; font-style: italic; opacity: .75; margin-top: 4px; }
-#debugGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 28px; padding: 20px; }
 .newspaper::after { content: ""; display: block; clear: both; }
 .title { font-size: 1.6rem; font-weight: 700; color: #8a5cf6; margin: 10px 0; }
 .damage { background: #ffe3e3; border: 3px dashed #ff6b6b; border-radius: 16px; padding: 10px; margin: 10px 0; line-height: 1.6; }

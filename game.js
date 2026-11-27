@@ -382,7 +382,7 @@ function psst() {
     refuse: "just said no",
     stall: "formed a committee to study it",
     bamboozle: `tried to fob them off with ${w.perk}`,
-    scabs: "hired scabs instead",
+    scabs: "hired scabs to replace them",
     rto: "threatened to drag everyone back to the office",
     lawyers: "called your lawyers",
   }[w.a] || "made it weird";
@@ -440,27 +440,6 @@ function end(reason) {
   }, 1500);
 }
 
-function debugNewspapers() {
-  const scenarios = [
-    { name: "civil", strike: false, anger: 20, staff: 100 },
-    { name: "grumble", strike: false, anger: 60, staff: 97, rtos: 1, stalls: 2 },
-    { name: "settled", strike: true, anger: 100, staff: 95, legal: 25, sued: true },
-    { name: "bus", strike: true, anger: 100, staff: 75, scabs: 2, bamboozles: 1 },
-    { name: "exodus", strike: true, anger: 100, staff: 40, insults: 3, scabs: 1 },
-  ];
-  reset();
-  const base = { ...s };
-  document.body.innerHTML = `<h1 style="text-align:center">🐞 Newspaper debug</h1><div id="debugGrid"></div>`;
-  const grid = $("debugGrid");
-  for (const sc of scenarios) {
-    s = { ...base, ...sc };
-    const lost = HEADCOUNT - Math.round((HEADCOUNT * s.staff) / 100);
-    const cell = document.createElement("div");
-    cell.innerHTML = `<h3>${sc.name} (lost ${lost})</h3>${newspaper(lost, 123)}`;
-    grid.appendChild(cell);
-  }
-}
-
 function render() {
   const d = demand();
   const total = s.queue.length;
@@ -497,4 +476,3 @@ $("toReport").addEventListener("click", () => {
   $("endCard").classList.remove("hidden");
 });
 reset();
-if (new URLSearchParams(location.search).has("debug")) debugNewspapers();

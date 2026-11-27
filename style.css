@@ -38,6 +38,12 @@ h1 { margin: 0; font-size: 2.4rem; color: #8a5cf6; text-shadow: 3px 3px 0 #ffd16
   padding: 10px 14px; border-radius: 18px; border: 3px solid #4a3b5c; font-size: .95rem;
 }
 #bubble:after { content: ''; position: absolute; bottom: -20px; right: 70px; border: 10px solid transparent; border-top-color: #4a3b5c; }
+#bossBubble {
+  position: absolute; left: 4%; top: 16px; max-width: 280px; background: #fff6d6;
+  padding: 10px 14px; border-radius: 18px; border: 3px solid #4a3b5c; font-size: .95rem;
+}
+#bossBubble:after { content: ''; position: absolute; bottom: -20px; left: 70px; border: 10px solid transparent; border-top-color: #4a3b5c; }
+.pop { animation: pop .3s; }
 
 #news { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; }
 .paper {
@@ -81,9 +87,27 @@ button:disabled { opacity: .35; cursor: not-allowed; transform: none; }
 #log { max-width: 800px; margin: 10px auto 40px; padding: 0 10px; font-size: .9rem; }
 #log div { background: #ffffffaa; margin: 4px 0; padding: 6px 12px; border-radius: 12px; }
 
-#end { position: fixed; inset: 0; background: #4a3b5c99; display: flex; align-items: center; justify-content: center; }
-#end.hidden { display: none; }
-.card { background: #fff; border: 4px solid #4a3b5c; border-radius: 28px; padding: 24px 32px; max-width: 460px; text-align: center; animation: pop .5s; }
+#end, #popup { position: fixed; inset: 0; background: #4a3b5c99; display: flex; align-items: center; justify-content: center; }
+#end.hidden, #popup.hidden { display: none; }
+#end { gap: 28px; flex-wrap: wrap; padding: 20px; overflow-y: auto; }
+#endPaper { max-width: 640px; flex: 1 1 420px; transform: scale(0); text-align: center; }
+#endPaper.hidden, #endCard.hidden { display: none; }
+#toReport { margin-top: 24px; font-size: 1.2rem; }
+#endPaper.spin { animation: batspin 1.2s cubic-bezier(.2,.9,.3,1.2) forwards; }
+#endPaper .newspaper { margin: 0; font-size: 1.25rem; padding: 20px 26px; }
+#endPaper .newspaper h3 { font-size: 2rem; }
+#endPaper .masthead { font-size: 1.3rem; }
+@keyframes batspin {
+  0% { transform: scale(0) rotate(0deg); }
+  80% { transform: scale(1.1) rotate(1060deg); }
+  100% { transform: scale(1) rotate(1077deg); }
+}
+.card { background: #fff; border: 4px solid #4a3b5c; border-radius: 28px; padding: 24px 32px; max-width: 560px; max-height: 92vh; overflow-y: auto; text-align: center; animation: pop .5s; }
+.newspaper { background: #fffdf3; border: 3px solid #4a3b5c; border-radius: 6px; padding: 12px 16px; margin: 12px 0; text-align: left; transform: rotate(-1deg); box-shadow: 6px 6px 0 #cdb4ff; }
+.newspaper .masthead { font-weight: 700; letter-spacing: 2px; border-bottom: 3px double #4a3b5c; padding-bottom: 4px; display: flex; justify-content: space-between; align-items: baseline; }
+.newspaper h3 { font-size: 1.4rem; margin: 8px 0 2px; line-height: 1.2; }
+.newspaper .byline { font-style: italic; font-size: .85rem; margin: 0 0 8px; opacity: .7; }
+.newspaper p { margin: 6px 0; }
 .title { font-size: 1.6rem; font-weight: 700; color: #8a5cf6; margin: 10px 0; }
 .damage { background: #ffe3e3; border: 3px dashed #ff6b6b; border-radius: 16px; padding: 10px; margin: 10px 0; line-height: 1.6; }
 

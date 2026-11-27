@@ -1,0 +1,97 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0; font-family: 'Fredoka', sans-serif; color: #4a3b5c;
+  background: linear-gradient(180deg, #fff6e9, #fde2f3);
+  min-height: 100vh; transition: background 1s;
+}
+body.striking { background: linear-gradient(180deg, #ffe0d6, #ffc4c4); }
+header { text-align: center; padding: 12px; }
+h1 { margin: 0; font-size: 2.4rem; color: #8a5cf6; text-shadow: 3px 3px 0 #ffd166; }
+.tag { margin: 4px 0 0; }
+
+#meters { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; align-items: center; padding: 8px; }
+.meter { display: flex; align-items: center; gap: 8px; }
+.bar { width: 220px; height: 22px; background: #fff; border-radius: 99px; border: 3px solid #4a3b5c; overflow: hidden; }
+#angerBar { height: 100%; width: 0; background: #7bdcb5; transition: width .5s, background .5s; }
+.stat { background: #fff; padding: 6px 14px; border-radius: 99px; border: 3px solid #4a3b5c; }
+
+#stage {
+  position: relative; height: 300px; max-width: 900px; margin: 10px auto;
+  background: linear-gradient(180deg, #aee6ff 0%, #d4f4ff 65%, #9be59b 65%, #7fd67f 100%);
+  border-radius: 28px; border: 4px solid #4a3b5c; overflow: hidden;
+}
+.sun { position: absolute; top: 10px; right: 20px; font-size: 3rem; animation: spin 20s linear infinite; }
+.cloud { position: absolute; font-size: 3rem; opacity: .9; animation: drift 30s linear infinite; }
+.c1 { top: 20px; left: -60px; } .c2 { top: 60px; left: -60px; animation-delay: -15s; }
+.building { position: absolute; bottom: 80px; left: 50%; transform: translateX(-50%); font-size: 9rem; line-height: 1; }
+.char { position: absolute; bottom: 30px; font-size: 2.6rem; text-align: center; line-height: 1; }
+.char .body { display: block; font-size: 3.6rem; }
+#boss { left: 12%; animation: bob 2s ease-in-out infinite; }
+#boss .cigar { position: absolute; left: -18px; top: 60px; font-size: 1.2rem; }
+#rep { right: 12%; animation: bob 1.6s ease-in-out infinite; }
+#repFace { font-size: 2.6rem; transition: transform .3s; }
+#steam { position: absolute; top: -30px; left: 50%; font-size: 1.6rem; opacity: 0; transition: opacity .4s; }
+#rep.mad #steam { opacity: 1; animation: puff .8s ease-in-out infinite; }
+#rep.mad #repFace { transform: scale(1.2); }
+#bubble {
+  position: absolute; right: 6%; top: 16px; max-width: 280px; background: #fff;
+  padding: 10px 14px; border-radius: 18px; border: 3px solid #4a3b5c; font-size: .95rem;
+}
+#bubble:after { content: ''; position: absolute; bottom: -20px; right: 70px; border: 10px solid transparent; border-top-color: #4a3b5c; }
+
+#news { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+.paper {
+  background: #fffdf3; border: 3px solid #4a3b5c; padding: 10px 20px; border-radius: 6px; max-width: 70%;
+  text-align: center; transform: scale(0) rotate(-720deg); transition: transform .8s cubic-bezier(.3,1.5,.5,1);
+}
+#news.show .paper { transform: scale(1) rotate(-4deg); }
+.paper h2 { margin: 4px 0; font-size: 1.3rem; }
+
+#strikeBanner {
+  position: absolute; top: 8px; left: 50%; transform: translateX(-50%) scale(0);
+  background: #ff6b6b; color: #fff; padding: 6px 20px; border-radius: 99px; font-size: 1.6rem; font-weight: 700;
+  border: 3px solid #4a3b5c; transition: transform .5s cubic-bezier(.3,1.6,.5,1);
+}
+body.striking #strikeBanner { transform: translateX(-50%) scale(1); animation: wiggle 1s infinite; }
+#parade { position: absolute; bottom: 4px; left: 0; white-space: nowrap; font-size: 1.6rem; display: none; }
+body.striking #parade { display: block; animation: march 14s linear infinite; }
+#parade span { display: inline-block; margin-right: 18px; animation: bob .6s ease-in-out infinite; }
+#parade small { display: block; font-size: .7rem; background: #fff; border-radius: 6px; padding: 1px 4px; border: 2px solid #4a3b5c; }
+#bus { position: absolute; bottom: 10px; left: -120px; font-size: 3rem; }
+#bus.go { animation: drive 3s ease-in forwards; }
+
+#demand { text-align: center; max-width: 800px; margin: 0 auto; }
+#demand h3 { margin: 6px 0 0; font-size: 1.5rem; color: #e76f51; }
+#demand p { margin: 4px 0; }
+
+#controls { max-width: 900px; margin: 10px auto; padding: 0 10px; }
+.offer { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin-bottom: 10px; }
+.offer input { width: 220px; accent-color: #8a5cf6; }
+.actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+button {
+  font-family: inherit; font-size: 1rem; padding: 10px 14px; border-radius: 18px; cursor: pointer;
+  border: 3px solid #4a3b5c; box-shadow: 0 4px 0 #4a3b5c; transition: transform .1s; color: #4a3b5c; font-weight: 600;
+}
+button:hover { transform: translateY(-2px) rotate(-1deg); }
+button:active { transform: translateY(3px); box-shadow: 0 1px 0 #4a3b5c; }
+button:disabled { opacity: .35; cursor: not-allowed; transform: none; }
+.b-mint { background: #7bdcb5; } .b-peach { background: #ffb4a2; } .b-lav { background: #cdb4ff; }
+.b-sky { background: #a0d8ff; } .b-yellow { background: #ffe066; } .b-pink { background: #ffafcc; }
+
+#log { max-width: 800px; margin: 10px auto 40px; padding: 0 10px; font-size: .9rem; }
+#log div { background: #ffffffaa; margin: 4px 0; padding: 6px 12px; border-radius: 12px; }
+
+#end { position: fixed; inset: 0; background: #4a3b5c99; display: flex; align-items: center; justify-content: center; }
+#end.hidden { display: none; }
+.card { background: #fff; border: 4px solid #4a3b5c; border-radius: 28px; padding: 24px 32px; max-width: 460px; text-align: center; animation: pop .5s; }
+.title { font-size: 1.6rem; font-weight: 700; color: #8a5cf6; margin: 10px 0; }
+.damage { background: #ffe3e3; border: 3px dashed #ff6b6b; border-radius: 16px; padding: 10px; margin: 10px 0; line-height: 1.6; }
+
+@keyframes bob { 50% { transform: translateY(-6px); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes drift { to { left: 110%; } }
+@keyframes puff { 50% { transform: translate(-50%, -8px) scale(1.3); } 0%,100% { transform: translate(-50%, 0); } }
+@keyframes wiggle { 50% { transform: translateX(-50%) rotate(3deg) scale(1.05); } }
+@keyframes march { from { transform: translateX(100%); } to { transform: translateX(-100%); } }
+@keyframes drive { to { left: 110%; } }
+@keyframes pop { from { transform: scale(.5); opacity: 0; } }

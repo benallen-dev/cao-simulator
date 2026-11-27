@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CAO Simulator 🎩</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>🎩 CAO Simulator</h1>
+    <p class="tag">Keep the deal terrible. Keep the union (mostly) calm.</p>
+  </header>
+
+  <section id="meters">
+    <div class="meter"><label>😤 Union Anger</label><div class="bar"><div id="angerBar"></div></div></div>
+    <div class="stat">💰 Saved: <b id="saved">€0k</b></div>
+    <div class="stat">👥 Staff: <b id="staff">375 (100%)</b></div>
+    <div class="stat">⚖️ Legal: <b id="legal">0</b></div>
+    <div class="stat">📅 Round: <b id="round">1</b></div>
+  </section>
+
+  <section id="stage">
+    <div class="sun">☀️</div>
+    <div class="cloud c1">☁️</div>
+    <div class="cloud c2">☁️</div>
+    <div class="building">🏢</div>
+    <div id="boss" class="char">🎩<span class="body">🤵</span><span class="cigar">🚬</span></div>
+    <div id="rep" class="char">
+      <div id="steam">💨</div>
+      <div id="repFace">🙂</div>
+      <span class="body">👷</span>
+    </div>
+    <div id="bubble"></div>
+    <div id="parade"></div>
+    <div id="bus">🚌</div>
+    <div id="news"><div class="paper"><small>THE DAILY BOARDROOM</small><h2 id="headline"></h2></div></div>
+    <div id="strikeBanner">✊ STRIKE! ✊</div>
+  </section>
+
+  <section id="demand">
+    <h3 id="demandTitle"></h3>
+    <p id="demandDesc"></p>
+  </section>
+
+  <section id="controls">
+    <div class="offer">
+      <label>Your offer: <b id="pctLabel">50%</b> of what they asked</label>
+      <input type="range" id="pct" min="0" max="100" value="50" />
+      <button data-a="offer" class="b-mint">📝 Make offer</button>
+    </div>
+    <div class="actions" id="actions">
+      <button data-a="insult" class="b-peach">📰 Insult them in the media</button>
+      <button data-a="refuse" class="b-lav">🙅 Flat-out refuse</button>
+      <button data-a="stall" class="b-sky">🐌 "We need to study this"</button>
+      <button data-a="bamboozle" class="b-mint">🎁 Try to bamboozle them</button>
+      <button data-a="scabs" class="b-yellow">🧹 Hire scabs</button>
+      <button data-a="rto" class="b-pink">🏢 Threaten RTO</button>
+      <button data-a="lawyers" class="b-lav">💼 Hire more lawyers (-€20k)</button>
+      <button data-a="sue" class="b-peach" id="sueBtn">⚖️ Sue to ban the strike</button>
+    </div>
+  </section>
+
+  <section id="log"></section>
+
+  <div id="end" class="hidden">
+    <div class="card">
+      <h2>📋 Annual Report Card</h2>
+      <div id="title" class="title"></div>
+      <div id="summary"></div>
+      <button id="again" class="b-mint">🔁 Play again</button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

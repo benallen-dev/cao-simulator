@@ -347,7 +347,8 @@ function newspaper(lost, score) {
   ]);
   const shuffle = (a) => [...a].sort(() => Math.random() - 0.5);
   const specials = shuffle(employees.slice(5));
-  const picks = [...specials.slice(0, 2), ...shuffle(employees.slice(0, 5))].slice(0, 3);
+  const regulars = shuffle(employees.slice(0, 5));
+  const picks = specials.length ? [specials[0], regulars[0]] : regulars.slice(0, 2);
 
   return `
     <div class="newspaper">
